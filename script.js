@@ -1,7 +1,8 @@
 // Highlight active nav link based on current page
 // Get the current page name from the URL
 // Example: "/about.html" -> "about.html"
-document.body.classList.add("is-loading");
+
+// document.body.classList.add("is-loading");
 const currentPage = 
     window.location.pathname.split("/").pop() || "index.html";
 
@@ -11,8 +12,7 @@ const navLinks = document.querySelectorAll(".site-nav a");
 // Lopp through each link
 navLinks.forEach((link) => {
     const linkPage = link.getAttribute("href");
-
-    if (linkPage === currentPage) {
+     if (linkPage === currentPage) {
         link.classList.add("active");
     }
 });
@@ -34,31 +34,23 @@ if (title && tagline){
     setInterval(() => {
         index = (index + 1) % themes.length;
         const nextColor = themes[index].color;
-
         document.documentElement.style
           .setProperty("--brand-color", nextColor);
-
     }, 4000);
 }
 
     // smooth page fade
-    
-window.addEventListener("DOMContentLoaded", () => {
-  document.body.classList.remove("is-loading");
-});
 
-
-    document.querySelectorAll("a[href$='.html']").forEach((link) => {
+document.querySelectorAll("a[href$='.html']").forEach((link) => {
   link.addEventListener("click", (e) => {
     e.preventDefault();
     document.body.classList.add("is-leaving");
 
     setTimeout(() => {
       window.location.href = link.href;
-    }, 250);
+    }, 450);
   });
 });
-
     // Reveal On Scroll (Premium Effect)
 
 const items = document.querySelectorAll(".reveal");
@@ -208,3 +200,13 @@ if (navToggle && navMenu) {
     });
   });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("is-loading");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.body.classList.remove("is-loading");
+    });
+  });
+  initCarousel();
+});

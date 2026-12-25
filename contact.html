@@ -62,10 +62,11 @@
         <!-- RIGHT COLUMN -->
         <section class="contact-form-card">
 
-          <form class="contact-form" name="contact" method="POST" data-netlify="true">
+          <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contact" />
-            <div class="form-grid">
+            <p style="display:none"><input name="bot-field"/></p>
 
+            <div class="form-grid">
               <div class="form-group">
                 <label for="name">* Name</label>
                 <input id="name" type="text" name="name" placeholder="Your name" required>
@@ -100,8 +101,13 @@
         </section>
 
       </div> <!-- contact-layout -->
-    </div> <!-- contact-page -->
-
+      <div id="form-popup" class ="form-popup" aria-hidden="true">
+        <div class = "form-popup-card">
+          <p>Thanks for reaching out - we'll be in touch soon.</p>
+          <button class="form-popup-close">Close</button>
+        </div>
+      </div>
+    </div> 
   </main>
 
   <footer class="site-footer">

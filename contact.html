@@ -7,7 +7,10 @@
         <link rel="stylesheet" href="styles.css" /> 
         <style>
   .form-popup {
-    display: none;
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
@@ -15,7 +18,7 @@
     align-items: center;
     justify-content: center;
   }
-  .form-popup.is-open { display: flex; }
+  .form-popup.is-open { opacity: 1; visibility: visible; }
   .form-popup-card {
     background: #fff;
     padding: 2.5rem 3rem;
@@ -37,6 +40,7 @@
   }
 </style>
         <script src="script.js" defer></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     </head>
 
     <body>
@@ -84,7 +88,7 @@
 
          <div class="social-media">
             <a href="https://www.instagram.com/nowayypr?igsh=MWdldzd0cGs3dTg2bg==" aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i> @nowayypr
+           <i class="fa-brands fa-instagram"></i> @nowayypr
            </a>
         </div>
 
